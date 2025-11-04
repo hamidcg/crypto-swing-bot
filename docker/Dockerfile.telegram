@@ -1,0 +1,19 @@
+# Dockerfile for Telegram Bot
+FROM node:18-alpine
+
+WORKDIR /app
+
+# Copy package files
+COPY backend/telegram-bot/package*.json ./
+
+# Install dependencies
+RUN npm install --only=production
+
+# Copy source code
+COPY backend/telegram-bot/ ./
+
+# Expose port
+EXPOSE 3000
+
+# Start the bot
+CMD ["node", "index.js"]
